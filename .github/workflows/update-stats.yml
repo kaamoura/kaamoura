@@ -36,12 +36,145 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
+      - name: Generate Contribution Activity
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 <<'PY'
+          import os
+          import json
+          import urllib.request
+          from datetime import datetime
+
+          query = """
+          {
+            user(login: "kaamoura") {
+              contributionsCollection {
+                contributionCalendar {
+                  weeks {
+                    contributionDays {
+                      date
+                      contributionCount
+                    }
+                  }
+                }
+              }
+            }
+          }
+          """
+
+          request = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=json.dumps({"query": query}).encode(),
+              headers={
+                  "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                  "Content-Type": "application/json",
+                  "User-Agent": "GitHub-Actions"
+              }
+          )
+
+          with urllib.request.urlopen(request) as response:
+              data = json.load(response)
+
+          if data.get("errors"):
+              raise RuntimeError(data["errors"])
+
+          calendar = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+
+          days = [
+              day
+              for week in calendar["weeks"]
+              for day in week["contributionDays"]
+          ][-30:]
+
+          if not days:
+              raise RuntimeError("No contribution data returned")
+
+          counts = [day["contributionCount"] for day in days]
+          maximum = max(1, max(counts))
+
+          width = 900
+          height = 300
+          left = 65
+          right = 865
+          top = 65
+          bottom = 235
+
+          points = []
+
+          for i, count in enumerate(counts):
+              x = left + i * (right - left) / max(1, len(counts) - 1)
+              y = bottom - count / maximum * (bottom - top)
+              points.append((x, y))
+
+          line = " ".join(
+              f"{x:.2f},{y:.2f}" for x, y in points
+          )
+
+          area = f"{left},{bottom} {line} {points[-1][0]},{bottom}"
+
+          svg = [
+              '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">',
+              '<rect x="1" y="1" width="898" height="298" rx="12" fill="#101010" stroke="#634655"/>',
+              '<text x="450" y="32" text-anchor="middle" fill="#D982A5" font-family="Arial" font-size="20" font-weight="bold">Contribution Activity</text>',
+              '<text x="450" y="51" text-anchor="middle" fill="#D8C3AA" font-family="Arial" font-size="12">Last 30 days</text>'
+          ]
+
+          for value in sorted(set(round(maximum * i / 4) for i in range(5))):
+              y = bottom - value / maximum * (bottom - top)
+
+              svg.append(
+                  f'<line x1="{left}" y1="{y}" x2="{right}" y2="{y}" stroke="#634655" stroke-dasharray="4 4" opacity="0.5"/>'
+              )
+
+              svg.append(
+                  f'<text x="48" y="{y+4}" text-anchor="end" fill="#D8C3AA" font-family="Arial" font-size="11">{value}</text>'
+              )
+
+          svg.append(
+              f'<polygon points="{area}" fill="#D982A5" opacity="0.15"/>'
+          )
+
+          svg.append(
+              f'<polyline points="{line}" fill="none" stroke="#D982A5" stroke-width="2.5" stroke-linejoin="round"/>'
+          )
+
+          for x, y in points:
+              svg.append(
+                  f'<circle cx="{x}" cy="{y}" r="3" fill="#F2B8CE"/>'
+              )
+
+          for i in range(0, len(days), 5):
+              x = points[i][0]
+
+              date = datetime.strptime(
+                  days[i]["date"], "%Y-%m-%d"
+              ).strftime("%d/%m")
+
+              svg.append(
+                  f'<text x="{x}" y="255" text-anchor="middle" fill="#D8C3AA" font-family="Arial" font-size="11">{date}</text>'
+              )
+
+          svg.append(
+              f'<text x="450" y="282" text-anchor="middle" fill="#D982A5" font-family="Arial" font-size="13">Total contributions: {sum(counts)}</text>'
+          )
+
+          svg.append("</svg>")
+
+          os.makedirs("assets", exist_ok=True)
+
+          with open("assets/activity.svg", "w", encoding="utf-8") as file:
+              file.write("\n".join(svg))
+
+          print("Contribution Activity generated successfully")
+          PY
+
       - name: Save generated images
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add assets/stats.svg assets/languages.svg
+          git add assets/stats.svg assets/languages.svg assets/activity.svg
 
           if git diff --cached --quiet; then
             echo "No changes to update"
