@@ -1,0 +1,51 @@
+
+name: Update GitHub Statistics
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Generate GitHub Statistics
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: "username=kaamoura&show_icons=true&bg_color=101010&title_color=D982A5&text_color=D8C3AA&icon_color=F2B8CE&border_color=634655&border_radius=8"
+          path: assets/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate Most Used Languages
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: "username=kaamoura&layout=compact&langs_count=10&hide_title=true&bg_color=101010&title_color=D982A5&text_color=D8C3AA&border_color=634655&border_radius=8"
+          path: assets/languages.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Save generated images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add assets/stats.svg assets/languages.svg
+
+          if git diff --cached --quiet; then
+            echo "No changes to update"
+          else
+            git commit -m "Update GitHub statistics"
+            git push
+          fi
