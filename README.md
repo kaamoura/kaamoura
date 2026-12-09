@@ -32,7 +32,7 @@ Tenho interesse em desenvolvimento de software, análise de dados e automação 
 
 <!-- LINGUAGENS -->
 
-## ✧ Languages
+## ✧ Languages & Markup
 
 <div align="center">
 
