@@ -12,8 +12,8 @@
 <text x="48" y="108.23076923076923" text-anchor="end" fill="#D8C3AA" font-family="Arial" font-size="11">10</text>
 <line x1="65" y1="65.0" x2="865" y2="65.0" stroke="#634655" stroke-dasharray="4 4" opacity="0.5"/>
 <text x="48" y="69.0" text-anchor="end" fill="#D8C3AA" font-family="Arial" font-size="11">13</text>
-<polygon points="65,235 65.00,235.00 92.59,235.00 120.17,235.00 147.76,235.00 175.34,235.00 202.93,235.00 230.52,235.00 258.10,235.00 285.69,235.00 313.28,235.00 340.86,235.00 368.45,235.00 396.03,235.00 423.62,235.00 451.21,235.00 478.79,235.00 506.38,235.00 533.97,235.00 561.55,235.00 589.14,235.00 616.72,235.00 644.31,235.00 671.90,235.00 699.48,235.00 727.07,235.00 754.66,235.00 782.24,235.00 809.83,235.00 837.41,65.00 865.00,221.92 865.0,235" fill="#D982A5" opacity="0.15"/>
-<polyline points="65.00,235.00 92.59,235.00 120.17,235.00 147.76,235.00 175.34,235.00 202.93,235.00 230.52,235.00 258.10,235.00 285.69,235.00 313.28,235.00 340.86,235.00 368.45,235.00 396.03,235.00 423.62,235.00 451.21,235.00 478.79,235.00 506.38,235.00 533.97,235.00 561.55,235.00 589.14,235.00 616.72,235.00 644.31,235.00 671.90,235.00 699.48,235.00 727.07,235.00 754.66,235.00 782.24,235.00 809.83,235.00 837.41,65.00 865.00,221.92" fill="none" stroke="#D982A5" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="65,235 65.00,235.00 92.59,235.00 120.17,235.00 147.76,235.00 175.34,235.00 202.93,235.00 230.52,235.00 258.10,235.00 285.69,235.00 313.28,235.00 340.86,235.00 368.45,235.00 396.03,235.00 423.62,235.00 451.21,235.00 478.79,235.00 506.38,235.00 533.97,235.00 561.55,235.00 589.14,235.00 616.72,235.00 644.31,235.00 671.90,235.00 699.48,235.00 727.07,235.00 754.66,235.00 782.24,235.00 809.83,65.00 837.41,208.85 865.00,235.00 865.0,235" fill="#D982A5" opacity="0.15"/>
+<polyline points="65.00,235.00 92.59,235.00 120.17,235.00 147.76,235.00 175.34,235.00 202.93,235.00 230.52,235.00 258.10,235.00 285.69,235.00 313.28,235.00 340.86,235.00 368.45,235.00 396.03,235.00 423.62,235.00 451.21,235.00 478.79,235.00 506.38,235.00 533.97,235.00 561.55,235.00 589.14,235.00 616.72,235.00 644.31,235.00 671.90,235.00 699.48,235.00 727.07,235.00 754.66,235.00 782.24,235.00 809.83,65.00 837.41,208.85 865.00,235.00" fill="none" stroke="#D982A5" stroke-width="2.5" stroke-linejoin="round"/>
 <circle cx="65.0" cy="235.0" r="3" fill="#F2B8CE"/>
 <circle cx="92.58620689655172" cy="235.0" r="3" fill="#F2B8CE"/>
 <circle cx="120.17241379310344" cy="235.0" r="3" fill="#F2B8CE"/>
@@ -41,14 +41,14 @@
 <circle cx="727.0689655172414" cy="235.0" r="3" fill="#F2B8CE"/>
 <circle cx="754.6551724137931" cy="235.0" r="3" fill="#F2B8CE"/>
 <circle cx="782.2413793103449" cy="235.0" r="3" fill="#F2B8CE"/>
-<circle cx="809.8275862068965" cy="235.0" r="3" fill="#F2B8CE"/>
-<circle cx="837.4137931034483" cy="65.0" r="3" fill="#F2B8CE"/>
-<circle cx="865.0" cy="221.92307692307693" r="3" fill="#F2B8CE"/>
-<text x="65.0" y="255" text-anchor="middle" fill="#D8C3AA" font-family="Arial" font-size="11">11/11</text>
-<text x="202.93103448275863" y="255" text-anchor="middle" fill="#D8C3AA" font-family="Arial" font-size="11">16/11</text>
-<text x="340.86206896551727" y="255" text-anchor="middle" fill="#D8C3AA" font-family="Arial" font-size="11">21/11</text>
-<text x="478.7931034482759" y="255" text-anchor="middle" fill="#D8C3AA" font-family="Arial" font-size="11">26/11</text>
-<text x="616.7241379310345" y="255" text-anchor="middle" fill="#D8C3AA" font-family="Arial" font-size="11">01/12</text>
-<text x="754.6551724137931" y="255" text-anchor="middle" fill="#D8C3AA" font-family="Arial" font-size="11">06/12</text>
-<text x="450" y="282" text-anchor="middle" fill="#D982A5" font-family="Arial" font-size="13">Total contributions: 14</text>
+<circle cx="809.8275862068965" cy="65.0" r="3" fill="#F2B8CE"/>
+<circle cx="837.4137931034483" cy="208.84615384615384" r="3" fill="#F2B8CE"/>
+<circle cx="865.0" cy="235.0" r="3" fill="#F2B8CE"/>
+<text x="65.0" y="255" text-anchor="middle" fill="#D8C3AA" font-family="Arial" font-size="11">12/11</text>
+<text x="202.93103448275863" y="255" text-anchor="middle" fill="#D8C3AA" font-family="Arial" font-size="11">17/11</text>
+<text x="340.86206896551727" y="255" text-anchor="middle" fill="#D8C3AA" font-family="Arial" font-size="11">22/11</text>
+<text x="478.7931034482759" y="255" text-anchor="middle" fill="#D8C3AA" font-family="Arial" font-size="11">27/11</text>
+<text x="616.7241379310345" y="255" text-anchor="middle" fill="#D8C3AA" font-family="Arial" font-size="11">02/12</text>
+<text x="754.6551724137931" y="255" text-anchor="middle" fill="#D8C3AA" font-family="Arial" font-size="11">07/12</text>
+<text x="450" y="282" text-anchor="middle" fill="#D982A5" font-family="Arial" font-size="13">Total contributions: 15</text>
 </svg>
